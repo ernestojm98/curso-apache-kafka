@@ -31,3 +31,22 @@ services:
       KAFKA_BROKERCONNECT: kafka:29092
       SERVER_SERVLET_CONTEXTPATH: /
       JVM_OPTS: "-Xms32M -Xmx64M"
+
+  str-producer:
+    image: ernestojm98/str-producer:1.0.0
+    depends_on:
+      - kafka
+    ports:
+      - "8000:8000"
+    environment:
+      KAFKA_HOST: kafka:29092
+
+  str-consumer:
+    image: ernestojm98/str-consumer:1.0.0
+    depends_on:
+      - kafka
+      - str-producer
+    ports:
+      - "8100:8100"
+    environment:
+      KAFKA_HOST: kafka:29092
